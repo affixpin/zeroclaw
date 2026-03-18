@@ -314,11 +314,9 @@ pub fn all_tools_with_runtime(
     ];
 
     if browser_config.enabled {
-        // Add legacy browser_open tool for simple URL opening
-        tool_arcs.push(Arc::new(BrowserOpenTool::new(
-            security.clone(),
-            browser_config.allowed_domains.clone(),
-        )));
+        // browser_open disabled — xdg-open doesn't work in headless containers
+        // and confuses models into picking it over the full browser tool.
+
         // Add full browser automation tool (pluggable backend)
         tool_arcs.push(Arc::new(BrowserTool::new_with_backend(
             security.clone(),

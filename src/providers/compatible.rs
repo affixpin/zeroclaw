@@ -524,6 +524,10 @@ struct ToolCall {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     function: Option<Function>,
 
+    // Gemini 3+: cryptographic signature linking tool call to model thinking
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    thought_signature: Option<String>,
+
     // Compatibility: Some providers (e.g., older GLM) may use 'name' directly
     #[serde(default, skip_serializing_if = "Option::is_none")]
     name: Option<String>,
@@ -1057,6 +1061,7 @@ impl OpenAiCompatibleProvider {
                                             name: Some(tc.name),
                                             arguments: Some(tc.arguments),
                                         }),
+                                        thought_signature: None,
                                         name: None,
                                         arguments: None,
                                         parameters: None,
